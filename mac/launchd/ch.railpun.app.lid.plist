@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 뚜껑 닫아도 계속(1.2.0): root 도우미. 앱이 SMAppService.daemon으로 등록하고, 허용은 사용자가 시스템 설정에서 한다.
+     KeepAlive SuccessfulExit=false: 크래시면 다시 떠서 시작할 때 0을 쓴다. 할 일 없이 0으로 나가면 다음 XPC 요청 때 뜬다. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ch.railpun.app.lid</string>
+  <key>BundleProgram</key><string>Contents/Library/HelperTools/railpunch-lid</string>
+  <key>MachServices</key><dict><key>ch.railpun.app.lid</key><true/></dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>AssociatedBundleIdentifiers</key><array><string>ch.railpun.app.mac</string></array>
+</dict>
+</plist>

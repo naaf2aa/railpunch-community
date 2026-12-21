@@ -1,0 +1,51 @@
+{
+  "fps": 12,
+  "plays": 1,
+  "note": "상태가 바뀔 때 한 번 재생하고 마지막 장(= 멈춘 그림)에서 멈춘다. 동작 줄이기면 멈춘 그림을 바로 쓴다. 모든 동작은 기본 자세에서 출발한다.",
+  "states": [
+    "base",
+    "listen",
+    "work",
+    "ask",
+    "done",
+    "handoff",
+    "rest"
+  ],
+  "drawings": {
+    "base": 10,
+    "listen": 8,
+    "work": 10,
+    "ask": 8,
+    "done": 9,
+    "handoff": 9,
+    "rest": 11
+  },
+  "ms": {
+    "base": 833,
+    "listen": 667,
+    "work": 833,
+    "ask": 667,
+    "done": 750,
+    "handoff": 750,
+    "rest": 917
+  },
+  "breathe": {
+    "plays": 0,
+    "frames": 39,
+    "ms": 3250,
+    "plates": [
+      "l",
+      "m"
+    ],
+    "ios": {
+      "states": [
+        "base",
+        "work"
+      ],
+      "plates": [
+        "m"
+      ]
+    },
+    "note": "일하는 중에만 되풀이한다(DESIGN ⑥). 첫 장·마지막 장 = 그 표정의 멈춘 그림(픽셀이 같음). 멈출 때는 멈춘 그림으로 바꿔 끼운다. 그림은 두 장씩 같다(6그림/초). 동작 줄이기면 쓰지 않는다. iOS는 base·work의 m만."
+  }
+}

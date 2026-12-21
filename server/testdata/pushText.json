@@ -1,0 +1,56 @@
+{
+  "ask": {
+    "ko": "확인할 일이 있습니다",
+    "en": "Something needs your attention",
+    "ja": "確認が必要なことがあります",
+    "zh-Hans": "有需要你确认的事项",
+    "zh-Hant": "有需要你確認的事項",
+    "es": "Hay algo que requiere tu atención",
+    "fr": "Quelque chose demande votre attention"
+  },
+  "done": {
+    "ko": "답을 마친 세션이 있습니다",
+    "en": "A session has finished replying",
+    "ja": "返答を終えたセッションがあります",
+    "zh-Hans": "有会话已完成回复",
+    "zh-Hant": "有工作階段已完成回覆",
+    "es": "Una sesión terminó de responder",
+    "fr": "Une session a fini de répondre"
+  },
+  "ticket": {
+    "ko": "새 티켓이 있습니다",
+    "en": "There's a new ticket",
+    "ja": "新しいチケットがあります",
+    "zh-Hans": "有新的工单",
+    "zh-Hant": "有新的工單",
+    "es": "Hay un ticket nuevo",
+    "fr": "Il y a un nouveau ticket"
+  },
+  "device": {
+    "ko": "새 기기 승인이 필요합니다",
+    "en": "A new device needs approval",
+    "ja": "新しいデバイスの承認が必要です",
+    "zh-Hans": "新设备需要批准",
+    "zh-Hant": "新裝置需要核准",
+    "es": "Un dispositivo nuevo necesita aprobación",
+    "fr": "Un nouvel appareil doit être approuvé"
+  },
+  "health": {
+    "ko": "Mac 상태 확인이 필요합니다",
+    "en": "Your Mac needs a check",
+    "ja": "Macの状態を確認してください",
+    "zh-Hans": "需要检查 Mac 状态",
+    "zh-Hant": "需要檢查 Mac 狀態",
+    "es": "Hay que revisar el estado del Mac",
+    "fr": "L'état du Mac doit être vérifié"
+  },
+  "other": {
+    "ko": "새 알림이 있습니다",
+    "en": "You have a new notification",
+    "ja": "新しい通知があります",
+    "zh-Hans": "你有新的通知",
+    "zh-Hant": "你有新的通知",
+    "es": "Tienes una notificación nueva",
+    "fr": "Vous avez une nouvelle notification"
+  }
+}

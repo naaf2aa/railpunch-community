@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko" data-look="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- ?v=2: 처음 틀의 같은 이름 Vite 아이콘(보라 번개)을 기억한 브라우저가 다시 받게(W39) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <!-- 주소창·작업 전환 색(⑤): 시스템 밝기에 따라 두 줄, 앱 안에서 테마를 고르면 theme.ts가 둘 다 그 색으로 -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#efece3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14130f" />
+    <script src="/first-theme.js"></script>
+    <style>html { background-color: #efece3 } html[data-theme="dark"] { background-color: #14130f }</style>
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Railpunch" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Railpunch</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- ⑦ 관제탑 밤 빛 ①(DESIGN 「빛은 세 자리에만」): 상태 아이콘 점·신호 막대에 거는 SVG 필터. WebKit(Safari·Mac 앱)은 SVG 안쪽 도형의 CSS drop-shadow를 그리지 않아 url 필터로 건다. 색은 토큰(밝게는 투명) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="rp-glow-stamp" x="-1" y="-1" width="3" height="3" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="1.2" style="flood-color: var(--glow-stamp)" /></filter>
+      <filter id="rp-glow-green" x="-1" y="-1" width="3" height="3" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="0" stdDeviation="1.2" style="flood-color: var(--glow-green)" /></filter>
+    </svg>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

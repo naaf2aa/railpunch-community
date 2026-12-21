@@ -1,0 +1,7 @@
+{
+  "name": "railpunch-web-scripts",
+  "private": true,
+  "type": "module",
+  "description": "개발 도구(i18n codemod·검사)만 쓰는 의존성. 웹 앱의 tsc(7)와 섞이지 않게 따로 둔다",
+  "devDependencies": { "typescript": "5.9.3" }
+}

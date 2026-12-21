@@ -1,0 +1,9 @@
+/* 터미널 글자 폭 맞춤(12/10 사용자 버그): ①②⑩⑳처럼 폭이 모호한(East Asian Ambiguous) 동그라미 숫자는 Unicode11이 1칸으로 센다(Claude Code TUI와 커서가 맞게).
+   D2Coding은 이것을 2칸 폭으로 그려 다음 글자를 덮으므로, 터미널 글꼴 묶음 'RP Term'(= D2Coding)에서 이 범위만 60%로 고르게 줄여 한 칸에 넣는다(가로만 누르는 rescaleOverlappingGlyphs는 납작해 읽기 어려움).
+   ㉑ 이상(U+3251…)은 2칸으로 세므로 그대로. ○●★※→♥□는 D2Coding이 원래 한 칸 폭이라 그대로.
+   같은 묶음 안의 size-adjust가 WebKit에서 시스템 대체 글꼴(이모지)까지 줄이므로, 이모지 범위는 Apple Color Emoji(Android Noto Color Emoji·Windows Segoe UI Emoji)를 줄 높이 고정으로 직접 넣는다(셋 다 없는 기기에서는 이 규칙만 빠진다) */
+@font-face { font-family: 'RP Term'; font-weight: 400; font-display: swap; src: local('D2Coding Regular'), url('../node_modules/d2coding/fonts/d2coding-full.woff2') format('woff2'); }
+@font-face { font-family: 'RP Term'; font-weight: 700; font-display: swap; src: local('D2Coding Bold'), url('../node_modules/d2coding/fonts/d2coding-bold-full.woff2') format('woff2'); }
+@font-face { font-family: 'RP Term'; font-weight: 400; font-display: swap; src: local('D2Coding Regular'), url('../node_modules/d2coding/fonts/d2coding-full.woff2') format('woff2'); unicode-range: U+2460-24FF, U+2776-277F; size-adjust: 60%; }
+@font-face { font-family: 'RP Term'; font-weight: 700; font-display: swap; src: local('D2Coding Bold'), url('../node_modules/d2coding/fonts/d2coding-bold-full.woff2') format('woff2'); unicode-range: U+2460-24FF, U+2776-277F; size-adjust: 60%; }
+@font-face { font-family: 'RP Term'; font-weight: 100 900; src: local('Apple Color Emoji'), local('Noto Color Emoji'), local('Segoe UI Emoji'); unicode-range: U+1F000-1FFFF; ascent-override: 80%; descent-override: 20%; line-gap-override: 0%; }

@@ -1,0 +1,101 @@
+.cabinShelf {
+  flex: 1; min-width: 0; min-height: 0; overflow: auto; container-type: inline-size;
+  display: flex; flex-direction: column; gap: 14px; padding: 16px clamp(12px, 3vw, 36px);
+  background: var(--paper); color: var(--ink); overscroll-behavior: contain;
+}
+.cabinShelf > * { flex: none; }
+.cs-nav { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.cs-top { --control: 40px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cs-top .store__search { flex: 1; min-width: 140px; max-width: 380px; margin-left: auto; }
+.cs-week { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; }
+.cs-week button:first-child { justify-self: start; }
+.cs-week button:last-child { justify-self: end; }
+.cs-week { border-top: 1px solid var(--steel-2); padding-top: 10px; text-align: center; }
+.cs-week strong { font-size: 17px; }
+.cabinShelf button:not(.btn) {
+  font: 500 14px/1.4 var(--font); background: var(--paper); color: var(--ink);
+  border: 1px solid var(--steel-2); border-radius: 10px; padding: 7px 10px; min-height: 38px;
+  cursor: pointer; display: inline-flex; gap: 4px; align-items: center; justify-content: center;
+}
+.cabinShelf button:disabled { cursor: default; opacity: .35; }
+.cabinShelf button:not(.btn):enabled:hover { border-color: var(--ink); }
+.cabinShelf .cs-top :is(button, .store__chip, .store__search) { min-height: var(--control); border-radius: 10px; }
+.cs-top .store__chip { min-width: 0; max-width: min(175px, 100%); }
+.cabinShelf .cs-top .store__chip select { min-width: 0; width: 100%; padding-right: 30px; height: calc(var(--control) - 2px); text-overflow: ellipsis; }
+.cs-top .store__chip svg { position: absolute; right: 10px; pointer-events: none; }
+.cs-top .btn { border: 1px solid var(--steel-2); }
+.cs-top .cs-nav button { flex: 1 0 auto; }
+.cs-top .store__search input { text-overflow: ellipsis; }
+.cabinShelf .cs-top button[aria-pressed=true], .cabinShelf .cs-days button[aria-pressed=true] {
+  background: var(--btn, var(--ink)); color: var(--btn-ink, var(--paper)); border-color: transparent;
+}
+.cs-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.cabinShelf .cs-days button { flex-direction: column; padding: 7px 0; font-size: 13px; }
+.cs-days b { font-size: 17px; }
+.cabinShelf > .cs-split { flex: 1 0 260px; display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px; position: relative; }
+.cs-list, .cs-preview { overflow: auto; overflow-wrap: anywhere; }
+.cabinShelf .cs-list button {
+  width: 100%; display: flex; flex-direction: column; text-align: left; align-items: stretch;
+  padding: 15px; gap: 5px; margin-bottom: 8px;
+}
+.cabinShelf .cs-list button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--steel); }
+.cs-list b, .cs-list span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.cs-list b { font-size: 16px; }
+.cs-split small { font: 500 13px/1.5 var(--font); color: var(--ink-2); }
+.cs-preview { padding: clamp(14px, 2.5vw, 32px); border: 1px solid var(--steel-2); border-radius: 14px; }
+.cs-preview h2 { font: 600 21px/1.4 var(--font); margin: 0 0 6px; }
+.cs-preview > p { white-space: pre-wrap; font: 400 16px/1.75 var(--font); margin: 20px 0; }
+.shelf__bar .tabs .tab { flex-shrink: 0; white-space: nowrap; }
+/* 날짜와 기간은 한 묶음, 검색과 보조 동작은 한 묶음으로 줄을 바꾼다. */
+@container (max-width: 900px) {
+  .cs-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .cs-top .cs-all { justify-self: start; }
+  .cs-top .store__chip { justify-self: end; }
+  .cs-top .btn { min-width: 0; }
+  .cs-top .store__search { grid-area: 2 / 1 / 3 / -1; width: 100%; min-width: 0; max-width: none; }
+  .cs-top:has(.btn) .store__search { grid-column-end: -2; }
+  .cs-top .btn { grid-area: 2 / -2; }
+}
+@container (max-width: 540px) {
+  .cs-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .cs-top .cs-nav, .cs-top .cs-calendar { grid-area: 1 / 1 / 2 / -1; }
+  .cs-top .cs-all { grid-area: 2 / 2; justify-self: stretch; }
+  .cs-top .store__chip { grid-area: 2 / 1; max-width: none; justify-self: stretch; }
+  .cs-top .store__search, .cs-top .btn { grid-row: 3; }
+}
+@container (max-width: 680px) {
+  .cs-week { grid-template-columns: auto 1fr auto; }
+  .cs-week strong { font-size: 14px; }
+  .cabinShelf .cs-week button, .cabinShelf .cs-nav button { font-size: 13px; padding: 6px; }
+  .cs-week button { max-width: 25cqw; }
+  .cabinShelf > .cs-split { display: flex; flex-direction: column; flex: none; }
+  .cs-list { max-height: 34dvh; }
+  .cs-preview { overflow: visible; }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .cs-top { --control: 44px; }
+  .cabinShelf button:not(.btn),
+  .easy--phone .store__chip select, .easy--phone .store__openBtn.btn,
+  .easy--phone .easy__outOpen.btn { min-height: 44px; }
+  .cabinShelf .cs-top .store__chip select { min-height: 42px; }
+  .cs-days { gap: 4px; }
+  .cabinShelf .cs-nav button { min-width: 44px; }
+}
+
+.cabinShelf button.cs-calendar { display:none; }
+@media (max-height: 540px) {
+  .cabinShelf { padding:6px 12px; gap:8px; }
+  .cabinShelf button.cs-calendar { display:inline-flex; }
+  .cabinShelf .cs-calendar[aria-expanded=true] svg:last-child { transform:rotate(180deg); }
+  .cabinShelf[data-calendar=false] :is(.cs-nav,.cs-week,.cs-days) { display:none; }
+  .cabinShelf .cs-nav { order:1; flex-basis:100%; justify-content:center; }
+  .cabinShelf .cs-top { --control:46px; }
+  .cabinShelf .cs-top .store__search { height:46px; }
+  .cabinShelf .cs-top .store__search input { text-overflow:ellipsis; height:44px; font-size:16px; }
+  @container (max-width: 900px) {
+    .cabinShelf .cs-top .cs-nav { grid-area: auto / 1 / auto / -1; }
+  }
+  .cabinShelf button:not(.btn) { min-height:44px; }
+  .cabinShelf .cs-list button { padding:8px 12px; gap:2px; }
+}

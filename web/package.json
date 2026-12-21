@@ -1,0 +1,43 @@
+{
+  "name": "web",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "licenses": "node scripts/licenses.mjs",
+    "preview": "vite preview",
+    "test": "node --test scripts/cabinDates.test.ts scripts/cabinMotion.test.ts scripts/cabinPolicy.test.ts scripts/termThemes.test.ts scripts/pq.test.ts scripts/sw.test.ts scripts/wikiBody.test.ts scripts/stableOrder.test.ts scripts/termDrop.test.ts scripts/scrollPin.test.ts scripts/termLinks.test.ts scripts/outputs.test.ts scripts/agentBadge.test.ts scripts/dashLanes.test.ts scripts/handoff.test.ts scripts/imeReplace.test.ts scripts/reuseTicket.test.ts scripts/notes.test.ts scripts/sessionPick.test.ts scripts/pasteSafe.test.ts scripts/marks.test.ts scripts/linkPath.test.ts scripts/addHome.test.ts scripts/backStack.test.ts scripts/pairFail.test.ts scripts/macName.test.ts scripts/peerSend.test.ts scripts/wikiEdit.test.ts scripts/askCard.test.ts scripts/wikiKey.test.ts scripts/setupHelp.test.ts scripts/projectRemove.test.ts scripts/viaPhone.test.ts scripts/pairRules.test.ts scripts/viaHide.test.ts scripts/subOnly.test.ts scripts/chromeRules.test.ts scripts/appHooks.test.ts scripts/remote.test.ts scripts/gateLife.test.ts scripts/decideText.test.ts scripts/decideTouch.test.ts scripts/decideAuto.test.ts scripts/dashList.test.ts scripts/shelfReopen.test.ts scripts/codexAutoHint.test.ts scripts/hooksTrust.test.ts scripts/pairDone.test.ts scripts/clientInfo.test.ts scripts/errorBoundary.test.ts scripts/sessList.test.ts scripts/idleHide.test.ts scripts/langSwap.test.ts scripts/settingsTabs.test.ts scripts/multiPick.test.ts scripts/rtcRetry.test.ts scripts/iceCache.test.ts scripts/shiftGuard.test.ts scripts/bulkSend.test.ts scripts/proto2.test.ts scripts/pqVectors.test.ts scripts/wire.test.ts scripts/dashTree.test.ts scripts/ui12Tokens.test.ts scripts/dashFocus.test.ts scripts/usageLine.test.ts scripts/usageWeek.test.ts scripts/ui34.test.ts scripts/stateNames.test.ts scripts/projectDirRules.test.ts scripts/summon.test.ts scripts/easy.test.ts scripts/outboxRules.test.ts scripts/termSize.test.ts scripts/revealKeep.test.ts scripts/permission.test.ts scripts/sessionRefs.test.ts scripts/landing.test.ts scripts/easySettings.test.ts scripts/recover.test.ts scripts/hostOS.test.ts scripts/pendGate.test.ts scripts/relayStatus.test.ts",
+    "themes": "node scripts/ghostty-themes.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "@noble/curves": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/addon-unicode11": "0.9.0",
+    "@xterm/addon-web-links": "0.12.0",
+    "@xterm/addon-webgl": "0.19.0",
+    "@xterm/xterm": "6.0.0",
+    "d2coding": "1.3.2",
+    "lucide-react": "1.85.0",
+    "pretendard": "1.3.9",
+    "qrcode-generator": "2.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}

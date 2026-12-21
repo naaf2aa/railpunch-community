@@ -1,0 +1,11 @@
+{
+ "note": "12/7 B1: edge/src/licsign.ts signLicense로 시험 열쇠(비밀 열쇠는 버림)로 서명한 표본. 공개 열쇠와 서명만 남김",
+ "kid": "k1",
+ "pub": "u75ZRczl5EnTf5sq1nIgWYO1DU0jiHpHzMuEMfog+m8=",
+ "license": {
+  "v": 1,
+  "kid": "k1",
+  "body": "eyJsaWQiOiJMLWZpeHR1cmUiLCJtYWMiOiJhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSIsImtpbmQiOiJuZXciLCJpc3N1ZWQiOjE3NjUwMDAwMDAwMDAsInJlZnJlc2giOjE3NjU2MDQ4MDAwMDAsInZhbGlkVW50aWwiOjE3NjgxOTY4MDAwMDAsInVwZGF0ZXNVbnRpbCI6MTc5NjUzNjAwMDAwMH0",
+  "sig": "QxmMlEDoLkgqqDAwEQvL99FdqBFZBf3z1b5FvvXIIrBIAEzyDMv3n9L83SLv9xjhE6RGq8NPDc4iewDemCoZBQ"
+ }
+}

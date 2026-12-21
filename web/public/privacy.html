@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railpunch 개인정보 처리방침</title>
+<style>
+  :root { --bg:#fafafa; --paper:#fff; --ink:#000; --ink2:#666; --line:#eaeaea; --accent:#0068d6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0a0a0a; --paper:#111; --ink:#ededed; --ink2:#a1a1a1; --line:#2a2a2a; --accent:#52a8ff; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.7 -apple-system, 'Apple SD Gothic Neo', 'Pretendard', sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:40px 16px 80px; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:17px; margin:32px 0 8px; }
+  .meta { color:var(--ink2); font-size:13px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:var(--paper); }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border:1px solid var(--line); }
+  a { color:var(--accent); } nav { margin:8px 0 24px; font-size:14px; }
+  hr { border:0; border-top:1px solid var(--line); margin:48px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Railpunch 개인정보 처리방침</h1>
+<p class="meta">시행일 2026년 12월 4일 · <a href="#en">English</a> · <a href="https://railpun.ch/support.html">지원</a></p>
+<p class="meta">최종 수정: 2026-12-06(문의처, 라이선스·구매, 주소 추가)</p>
+
+<p>Railpunch는 사용자의 Mac에서 도는 에이전트 터미널과 그 Mac에 붙는 iPhone·iPad 앱, 웹 화면입니다. <strong>개발자는 사용자의 작업 내용을 받거나 보관하지 않습니다.</strong> 계정 가입이 없고, 광고·분석·추적 도구를 넣지 않았습니다.</p>
+
+<h2>1. 작업 내용은 휴대폰과 내 Mac 사이에만</h2>
+<p>세션 목록, 터미널 입출력, 파일, 위키 같은 작업 내용은 휴대폰과 사용자의 Mac 사이에서 WebRTC 직접 연결로 오가며 종단 간 암호화됩니다. 저장되는 곳은 사용자의 Mac과 기기뿐입니다.</p>
+
+<p>Railpunch의 주소는 두 개입니다. <strong>railpun.ch</strong>는 소개·구매·지원·이 처리방침이 있는 사이트이고, <strong>app.railpun.ch</strong>는 휴대폰 웹 앱과 Mac 연결(안내 서버)입니다. 두 주소 모두 같은 운영자가 Cloudflare 위에서 운영하며, 아래 내용은 둘 다에 적용됩니다.</p>
+
+<h2>2. 연결을 돕는 서비스가 잠깐 보는 것</h2>
+<table>
+<tr><th>서비스</th><th>보는 것</th><th>보관</th></tr>
+<tr><td>안내 서버 railpun.ch (Cloudflare Workers)</td><td>짝 맺기·연결 요청 메시지(서명된 연결 정보), 접속 IP 주소. 작업 내용은 지나가지 않습니다.</td><td>연결 내용은 저장하지 않습니다. 남용을 막으려고 접속 IP별 하루 요청·새 Mac 등록 수를 그날만 세고 지웁니다(IP는 그날만 쓰는 무작위 값과 섞어 되돌릴 수 없게 세고, 짧은 요청 수 계수기는 1분 동안만 둡니다). Cloudflare가 운영 기록(시각·경로·IP)을 짧은 기간 보관할 수 있습니다.</td></tr>
+<tr><td>중계 서버 (Cloudflare TURN)</td><td>직접 연결이 안 되는 망에서만 쓰입니다. 암호화된 데이터를 그대로 넘기므로 내용을 볼 수 없습니다.</td><td>저장하지 않습니다.</td></tr>
+<tr><td>알림 (Apple 푸시 알림 서비스, 브라우저 웹 푸시)</td><td>알림 제목과 짧은 내용(티켓 번호, 세션 요청의 앞부분). 사용자의 Mac이 직접 보냅니다.</td><td>전달을 위해서만 쓰입니다. 알림 종류별로 끌 수 있습니다.</td></tr>
+<tr><td>라이선스·체험 확인 (안내 서버 railpun.ch)</td><td>Mac id(Mac 기기 열쇠에서 만든 식별값), 체험을 시작한 날. 라이선스를 산 경우 구매 이메일, 주문 id, 라이선스 키의 해시(키 원문은 저장하지 않음), 활성화한 Mac id(최대 2대).</td><td>라이선스를 확인하고 업데이트 기간을 관리하는 데만 씁니다. 결제 정보(카드 번호 등)는 받지 않습니다. 지우기를 원하면 <a href="mailto:support@railpun.ch">support@railpun.ch</a>로 연락해 주세요.</td></tr>
+<tr><td>구매 (Polar, 판매 대행)</td><td>결제, 세금, 영수증, 환불은 Polar가 판매자(Merchant of Record)로서 처리합니다.</td><td>Polar의 개인정보 처리방침을 따릅니다. 우리는 이메일과 주문 id만 받습니다.</td></tr>
+</table>
+
+<h2>3. 기기 안에 두는 것</h2>
+<ul>
+<li><strong>기기 열쇠:</strong> 짝 맺기와 연결 확인에 쓰는 암호 열쇠입니다. 기기의 키체인(가능하면 Secure Enclave)에 두며 밖으로 꺼내지 않습니다.</li>
+<li><strong>화면 설정:</strong> 글자 크기 같은 설정과, 연결이 끊긴 동안 보내지 못한 요청입니다.</li>
+<li><strong>카메라:</strong> Mac 화면의 짝 맺기 QR을 읽을 때만 쓰며, 사진을 저장하거나 보내지 않습니다.</li>
+<li><strong>Face ID:</strong> 앱을 열 때 본인 확인에 씁니다. 판정은 iOS가 하며 앱은 결과(맞음·아님)만 받습니다.</li>
+<li><strong>공유 시트:</strong> 다른 앱에서 공유한 글·링크·사진은 사용자의 Mac에 새 요청으로 보낼 때까지만 기기에 둡니다.</li>
+</ul>
+
+<h2>4. 팀 기능</h2>
+<p>Mac 주인이 구성원을 초대하면, 구성원의 이름·권한·작업 기록은 주인의 Mac에 저장되고 주인이 관리합니다. 개발자는 이 정보를 받지 않습니다.</p>
+
+<h2>5. 지우기</h2>
+<p>앱을 지우면 기기 안의 정보가 모두 지워집니다. 앱이나 Mac에서 기기 짝을 끊으면 Mac에 남은 그 기기의 공개 열쇠와 알림 등록도 지워집니다. 개발자에게 맡긴 계정이 없으므로 따로 탈퇴할 계정은 없습니다. 라이선스 정보(이메일·주문 id·Mac id)를 지우려면 <a href="mailto:support@railpun.ch">support@railpun.ch</a>로 연락해 주세요. 지우면 그 라이선스는 더 쓸 수 없습니다.</p>
+
+<h2>6. 판매·제공하지 않음</h2>
+<p>개인정보를 팔거나 광고 목적으로 제공하지 않습니다. 이 앱은 만 14세 미만 아동을 대상으로 하지 않습니다.</p>
+
+<h2>7. 바뀔 때</h2>
+<p>내용이 바뀌면 이 페이지에 새 시행일과 함께 올립니다.</p>
+
+<h2>8. 문의</h2>
+<p>개인정보 보호책임자: Railpunch 개발자 · <a href="mailto:support@railpun.ch">support@railpun.ch</a> · <a href="https://railpun.ch/support.html">지원 페이지</a></p>
+
+<hr>
+
+<section id="en" lang="en">
+<h1>Railpunch Privacy Policy</h1>
+<p class="meta">Effective December 4, 2026</p>
+<p class="meta">Last updated: 2026-12-06 (contact, license and purchase, addresses added)</p>
+<p>Railpunch is an agent terminal that runs on your Mac, plus the iPhone/iPad app and web interface that connect to it. <strong>The developer does not receive or store your work.</strong> There is no sign-up, and no advertising, analytics or tracking SDKs.</p>
+<h2>1. Your work stays between your phone and your Mac</h2>
+<p>Sessions, terminal input/output, files and wiki notes travel over a direct WebRTC connection between your device and your Mac, end-to-end encrypted. They are stored only on your Mac and your devices.</p>
+<p>Railpunch uses two addresses: <strong>railpun.ch</strong> is the site (about, purchase, support and this policy), and <strong>app.railpun.ch</strong> is the phone web app and the Mac connection (signaling server). Both are run by the same operator on Cloudflare, and this policy covers both.</p>
+<h2>2. Services that help connect</h2>
+<ul>
+<li><strong>Signaling server railpun.ch (Cloudflare Workers):</strong> sees pairing/connection messages (signed connection info) and your IP address, never your work. Connection contents are not stored. To prevent abuse, daily requests and new Mac registrations are counted per IP address for that day only, then deleted (the IP is mixed with a random value used only that day so it can’t be reversed, and short-term request counters are kept for just one minute). Cloudflare may keep short-lived operational logs (time, path, IP).</li>
+<li><strong>Relay (Cloudflare TURN):</strong> used only when a direct path is blocked; it forwards encrypted data it cannot read.</li>
+<li><strong>Notifications (Apple Push Notification service, browser web push):</strong> receive the notification title and a short text (ticket number, start of a request), sent by your own Mac. You can turn each kind off.</li>
+<li><strong>License and trial check (signaling server railpun.ch):</strong> stores your Mac id (derived from the Mac’s device key) and the day your trial started. If you buy a license: your purchase email, order id, a hash of the license key (never the key itself) and the Mac ids you activated (up to 2). Used only to check the license and manage the update period. We never receive payment details such as card numbers. To have this deleted, email <a href="mailto:support@railpun.ch">support@railpun.ch</a>.</li>
+<li><strong>Purchase (Polar, merchant of record):</strong> Polar handles payment, tax, receipts and refunds as the merchant of record, under Polar’s privacy policy. We receive only your email and order id.</li>
+</ul>
+<h2>3. On your device</h2>
+<p>Device keys live in the Keychain (Secure Enclave when available) and never leave the device. The camera is used only to scan the pairing QR code. Face ID is evaluated by iOS; the app only learns pass/fail. Items shared via the share sheet stay on the device until sent to your Mac.</p>
+<h2>4. Teams</h2>
+<p>If a Mac owner invites members, member names, permissions and activity are stored on the owner's Mac and managed by the owner. The developer does not receive them.</p>
+<h2>5. Deletion</h2>
+<p>Deleting the app removes its data from the device. Unpairing the device on your Mac removes its public key and notification registration there. There is no developer-held account to delete. To delete license records (email, order id, Mac ids), email <a href="mailto:support@railpun.ch">support@railpun.ch</a>; the license stops working once deleted.</p>
+<h2>6. No sale</h2>
+<p>We do not sell personal information or share it for advertising. The app is not directed to children.</p>
+<h2>7. Contact</h2>
+<p>Email <a href="mailto:support@railpun.ch">support@railpun.ch</a>, or see the <a href="/support.html">support page</a>.</p>
+</section>
+</main>
+</body>
+</html>

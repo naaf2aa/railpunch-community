@@ -1,0 +1,125 @@
+/* 1.3.0 원격 세션(SSH) 화면. DESIGN.md 「원격 세션(SSH)」. 색은 기존 토큰만 쓴다 */
+.rdot { flex: none; display: inline-grid; place-items: center; border-radius: 9999px; color: var(--on-line); } /* 프로젝트 동그라미와 같은 글자색 토큰 */
+.rdot svg { display: block; }
+
+/* ① 원격지 목록 */
+.rlist__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.rlist__acts { display: flex; align-items: center; gap: 8px; }
+.rlist__row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--rule); min-width: 0; }
+.rlist__main { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.rlist__name { font-size: 14px; font-weight: 600; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rlist__addr { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rlist__tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.rlist__st { font-size: 12px; color: var(--ink-2); white-space: nowrap; background: none; border: 0; padding: 0; }
+button.rlist__st { cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.rlist__st--warn { color: var(--ink); }
+/* 상태 점(DESIGN 「원격지 상태 점」, 1.3.0 다음 판): 8px. 접속함 채운 ink-2, 접속 안 함 빈 고리 1.5px ink-2(steel-3은 대비 3:1 미달), 할 일 stamp. 초록 없음, 움직이지 않음 */
+.rstat { flex: none; display: inline-block; width: 8px; height: 8px; border-radius: 50%; box-sizing: border-box; }
+.rstat--used { background: var(--ink-2); }
+.rstat--never { border: 1.5px solid var(--ink-2); }
+.rstat--todo { background: var(--stamp); }
+.rstat--fail { border: 1.5px solid var(--stamp); } /* 마지막 접속 실패: 빈 고리 stamp(DESIGN) */
+.rlist__st--todo { display: inline-flex; align-items: center; gap: 6px; }
+/* 사이드바·거르기 시트 원격지 줄: 할 일 있는 원격지만 이름 뒤·숫자 앞 6px stamp 점 */
+.rcare { flex: none; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--stamp); }
+.rcare--fail { background: none; border: 1.5px solid var(--stamp); box-sizing: border-box; }
+/* 사이드바 「원격지」 머리 줄: 왼쪽 끝 접기 단추(20×20, 12px ink-2) + 머리(원격지 화면 열기) + 접혔을 때 합계 */
+/* 사이드바 칸 머리(.rail__head·.rail__fold·.rail__sum)는 상태·프로젝트·원격지가 같이 쓰므로 styles.css로 옮김(12/13) */
+.rlist__empty { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 0; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--rule); }
+.rlist__empty p { margin: 0; }
+.rlist__emptyActs { display: flex; gap: 8px; flex-wrap: wrap; } /* 빈 상태 단추 둘: 가져오기(주) · 원격지 추가(ghost), ③ */
+.rlist__more { width: 32px; padding: 0; }
+
+/* ② 등록·고치기 창(520px) */
+.redit { width: min(520px, calc(100vw - 32px)); max-height: calc(100vh - 96px); overflow: auto; background: var(--paper); border: 1px solid var(--steel-2); border-radius: var(--radius-lg); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
+.redit h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.redit__f { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.redit__f > span { font-size: 12.5px; font-weight: 700; color: var(--steel-ink); }
+.redit__f input, .redit__f textarea, .redit__f select { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid var(--steel-2); border-radius: var(--radius); background: var(--paper); color: var(--ink); min-width: 0; }
+.redit__f textarea { font-family: var(--mono); font-size: 13px; resize: vertical; }
+.redit__f input:disabled, .redit__f textarea:disabled { background: var(--paper-2); color: var(--ink-2); }
+.redit__pair { display: grid; grid-template-columns: 1fr 88px; gap: 8px; }
+.redit__err { margin: 0; font-size: 12px; color: var(--ink); }
+.redit__note { margin: 0; font-size: 12px; color: var(--ink-2); }
+.redit__warn { margin: 0; font-size: 12px; color: var(--ink); }
+.se__oldNote { margin: 0; font-size: 13px; color: var(--ink); } /* SE 다시 만들기 뒤 옛 줄 안내: 옛 키는 Mac에서 지워져 경고가 아니라 안내(DESIGN 323, 검토) */
+.redit__colors { display: flex; gap: 8px; }
+.redit__color { width: 22px; height: 22px; border-radius: 9999px; border: 0; padding: 0; cursor: pointer; box-shadow: 0 0 0 2px var(--paper); }
+.redit__color[aria-checked='true'] { box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink); }
+.redit__box { display: flex; align-items: center; gap: 8px; background: var(--paper-2); border-radius: var(--radius); padding: 8px 10px; min-width: 0; }
+.redit__box code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12px; white-space: nowrap; overflow-x: auto; color: var(--ink); }
+.redit__keys { margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink-2); }
+.redit__keys li { font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.redit__foot { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* ③ 서버 키 확인 · 확인 창 */
+.rask { width: min(440px, calc(100vw - 32px)); background: var(--paper); border: 1px solid var(--steel-2); border-radius: var(--radius-lg); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rask h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+.rask h2.rask__bad { color: var(--ink); }
+.rask p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.rask code { font-family: var(--mono); font-size: 12.5px; }
+.rask__tbl { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.rask__tbl > div { display: flex; flex-direction: column; gap: 2px; }
+.rask__tbl dt { font-size: 12px; color: var(--ink-2); }
+.rask__tbl dd { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.rask__foot { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+/* 가져오기 */
+.rimp__list { margin: 0; padding: 0; list-style: none; max-height: 320px; overflow: auto; }
+.rimp__list li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--rule); }
+.rimp__list label { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
+.rimp__list li[aria-disabled='true'] { opacity: 0.55; }
+.rimp__txt { display: flex; flex-direction: column; min-width: 0; }
+.rimp__txt b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.rimp__txt span { font-family: var(--mono); font-size: 12px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rimp__has { font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+
+/* 「어디서」(새 요청) */
+.order__group { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+.order__held { display: inline-flex; align-items: center; gap: 4px; }
+.order__remotes { display: flex; flex-wrap: wrap; gap: 6px; }
+.order__remote { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border: 1px solid var(--steel-2); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-size: 13.5px; cursor: pointer; }
+.order__remote[aria-checked='true'] { border-color: var(--ink); background: var(--paper-2); }
+.order__remote:disabled { opacity: 0.45; cursor: default; }
+.order__remoteNeed { font-size: 12px; color: var(--ink); white-space: nowrap; } /* 「À / vérifier」처럼 꺾이지 않게(점검 4) */
+.order__runs { margin: 0; font-size: 12px; color: var(--ink-2); display: flex; gap: 4px; min-width: 0; }
+.order__runs code { font-family: var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+
+/* 세션 줄·끝남 줄 */
+.rend { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); word-break: keep-all; overflow-wrap: anywhere; } /* 끊지 않는 한글(ja·zh는 html[data-lang] 전역 규칙), 긴 원격지 이름·경로는 anywhere로 꺾음 */
+.rend button { background: none; border: 0; padding: 0; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; flex-shrink: 0; white-space: nowrap; } /* 긴 끝 이유 글에 눌려 「다/시/접/속」으로 쌓이지 않게(휴대폰 폭 점검 1) */
+
+@media (max-width: 640px) {
+  .rlist__row { flex-wrap: wrap; }
+  .order__remote { height: 44px; }
+}
+
+/* 사이드바 「원격지」 칸 이름: 누르면 원격지 화면(Mac 화면만). 글자·여백은 rail__label 그대로(예전 font·color·padding inherit가 14px ink로 덮어 하위 메뉴 줄처럼 보였다, 12/13 사용자) */
+.rail__labelBtn { border: 0; background: none; text-align: left; cursor: pointer; }
+.rail__labelBtn:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+
+/* 1.3.0 그룹·거쳐 가기 */
+.rlist__grp { display: flex; flex-direction: column; }
+.rlist__grp + .rlist__grp { margin-top: 12px; }
+.rlist__ghead { display: flex; align-items: center; gap: 10px; padding: 6px 0 4px; border-bottom: 1px solid var(--rule); font-size: 12px; color: var(--ink-2); }
+.rlist__gname { font-weight: 600; color: var(--ink); }
+.rlist__gmeta { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 11px; }
+.redit__path { margin: -4px 0 0; font-size: 12px; color: var(--ink-2); }
+.order__ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 2px; font-size: 12px; color: var(--ink-2); }
+.order__agentPick { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 13px; }
+.order__allAsk { margin-top: 10px; }
+.rimp__warn { display: block; font-size: 11px; color: var(--ink-2); }
+/* 원격 진행률(떼는 칸 시간 위) */
+.tk__prog { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.tk__progNum { font-size: 11px; line-height: 1; color: var(--ink-2); }
+.tk__progBar { width: 32px; height: 2px; background: var(--rule); border-radius: 1px; overflow: hidden; }
+.tk__progBar > span { display: block; height: 100%; background: var(--ink); }
+.rend__guess { font-size: 11px; padding: 0 5px; border: 1px solid var(--rule); border-radius: 3px; }
+.redit__check { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+
+/* ① 점프용 줄(② 창): 대상 목록 Mono 12, [넣었습니다] 글자 단추 */
+.redit__jump { display: grid; gap: 6px; }
+.redit__permit { margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink-2); }
+.redit__ack { justify-self: start; }
+/* 원격 세션 끝 줄 배치(DESIGN, 검토 12/10): 600px 이하는 [다시 접속]을 글 아래 줄 왼쪽에 4px 띄워, 데스크톱은 오른쪽 한 줄 */
+@media (max-width: 600px) { .rend { flex-direction: column; align-items: flex-start; gap: 4px; } }

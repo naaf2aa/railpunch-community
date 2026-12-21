@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#dfe3e6" />
+    <!-- 「먼저 홈 화면에 추가」(문 길): iOS는 추가하는 순간 이 문서 머리에서 이름·아이콘·웹 앱 여부를 읽는다. index.html과 같은 네 줄(12/11 검토).
+         manifest의 start_url·scope는 /라 Mac 화면 QR·직접 연결 시험 페이지에서 설치해도 앱(/)이 된다 -->
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Railpunch" />
+    <title>Railpunch · 직접 연결 시험</title>
+  </head>
+  <body>
+    <main class="rtc" id="app">
+      <header class="rtc__bar">
+        <strong class="rtc__brand">Railpunch</strong>
+        <span class="rtc__sub" data-t="rtcPage.directTest">직접 연결 시험</span>
+        <span class="rtc__state" id="state" data-tone="off" data-t="rtcPage.notConnected">연결 안 됨</span>
+      </header>
+
+      <section class="rtc__panel" id="pairPanel" hidden>
+        <h2 data-t="rtcPage.phoneLink">휴대폰 연결</h2>
+        <p data-t="rtcPage.scanHint">휴대폰 카메라로 아래 QR을 찍거나, 홈 화면 앱에 6자리 번호를 넣으세요. 5분 동안 한 번만 쓸 수 있습니다.</p>
+        <p class="rtc__short" id="short">------</p>
+        <div class="rtc__qr" id="qr"></div>
+        <p class="rtc__muted" id="qrUrl"></p>
+        <p data-t="rtcPage.fingerprint">짝을 맺은 뒤 휴대폰에 이 지문이 보이면 맞게 맺어진 것입니다: <b id="fp">----</b></p>
+        <button class="btn btn--ghost btn--sm" id="qrNew" data-t="rtcPage.newQr">새 QR</button>
+        <h3 data-t="rtcPage.paired">짝 맺은 기기</h3>
+        <ul class="rtc__devices" id="devices"></ul>
+      </section>
+
+      <section class="rtc__panel" id="phonePanel" hidden>
+        <dl class="rtc__stats">
+          <div><dt data-t="rtcPage.path">길</dt><dd id="sPath">-</dd></div>
+          <div><dt data-t="rtcPage.rtt">왕복</dt><dd id="sRtt">-</dd></div>
+          <div><dt data-t="rtcPage.reconnects">다시 붙기</dt><dd id="sRe">-</dd></div>
+          <div><dt data-t="rtcPage.bytes">받은 데이터</dt><dd id="sBytes">-</dd></div>
+        </dl>
+        <div class="rtc__actions">
+          <button class="btn btn--primary btn--sm" id="connect" data-t="rtcPage.connect">연결</button>
+          <button class="btn btn--ghost btn--sm" id="drop" data-t="rtcPage.drop">끊었다 다시 붙기</button>
+          <button class="btn btn--ghost btn--sm" id="unpair" data-t="rtcPage.unpair">짝 끊기</button>
+        </div>
+        <ul class="rtc__sessions" id="sessions"></ul>
+        <div class="rtc__term" id="term"></div>
+        <ol class="rtc__log" id="log"></ol>
+      </section>
+    </main>
+    <script type="module" src="/src/rtc.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+/* 직접 연결 시험 화면. 토큰과 버튼은 styles.css 것을 그대로 쓴다. */
+html, body { height: auto; overflow: auto; }
+.rtc { max-width: 760px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 32px; display: flex; flex-direction: column; gap: 14px; }
+.rtc__bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.rtc__brand { font: 800 18px var(--font); letter-spacing: -0.015em; color: var(--ink); }
+.rtc__sub { font-size: 14px; color: var(--ink-2); }
+.rtc__state { margin-left: auto; font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--paper-2); color: var(--ink-2); word-break: keep-all; }
+.rtc__state[data-tone='on'] { background: var(--green-tint); color: var(--green); }
+.rtc__state[data-tone='wait'] { background: var(--paper-2); color: var(--ink-2); }
+.rtc__state[data-tone='bad'] { background: var(--paper-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--danger-line); }
+.rtc__panel[hidden] { display: none; }
+.rtc__panel { background: var(--paper); border: 1px solid var(--steel-2); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rtc__panel h2 { font: 700 17px var(--font); margin: 0; }
+.rtc__panel h3 { font: 700 14px var(--font); margin: 8px 0 0; }
+.rtc__panel p { margin: 0; font-size: 14px; color: var(--ink-2); word-break: keep-all; }
+.rtc__qr { width: min(280px, 100%); aspect-ratio: 1; align-self: center; }
+.rtc__qr svg { width: 100%; height: 100%; }
+.rtc__muted { color: var(--steel-ink) !important; font-size: 12.5px !important; word-break: break-all; }
+.rtc__devices, .rtc__sessions, .rtc__log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rtc__devices li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.rtc__devices li span { color: var(--ink-2); font-size: 12.5px; flex: 1; }
+.rtc__stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 0; }
+.rtc__stats div { background: var(--paper-2); border-radius: 6px; padding: 8px 10px; }
+.rtc__stats dt { font-size: 11.5px; color: var(--ink-2); }
+.rtc__stats dd { margin: 2px 0 0; font: 600 14px var(--font); font-variant-numeric: tabular-nums; word-break: keep-all; }
+.rtc__actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rtc__sess { width: 100%; display: flex; gap: 10px; align-items: baseline; text-align: left; background: var(--paper-2); border: 1px solid transparent; border-radius: 6px; padding: 8px 10px; font: 400 14px var(--font); color: var(--ink); cursor: pointer; }
+.rtc__sess b { font: 600 13px var(--mono); flex: none; }
+.rtc__sess span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rtc__sess--on { border-color: var(--green); background: var(--green-tint); }
+.rtc__term { height: 46vh; min-height: 260px; border: 1px solid var(--steel-2); border-radius: var(--radius-lg); padding: 6px; background: var(--paper); }
+.rtc__log { font: 400 12px var(--mono); color: var(--ink-2); max-height: 180px; overflow: auto; }
+@media (max-width: 520px) { .rtc__stats { grid-template-columns: repeat(2, 1fr); } }
+.rtc__short { font: 700 40px var(--mono) !important; letter-spacing: 0.12em; text-align: center; color: var(--ink) !important; margin: 4px 0 !important; }

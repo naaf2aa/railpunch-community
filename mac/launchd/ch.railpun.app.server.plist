@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 배포판 서버 도우미(M4). scripts/release-mac.sh가 Railpunch.app/Contents/Library/LaunchAgents/에 넣고,
+     앱이 SMAppService.agent(plistName:)로 등록한다(~/Library/LaunchAgents에는 쓰지 않는다).
+     인자에는 앱 위치를 모르니 절대 경로를 쓰지 않는다: -web은 실행 파일 기준 상대 경로, -state의 ~는 서버가 푼다(S34b). -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>ch.railpun.app.server</string>
+  <key>BundleProgram</key><string>Contents/Helpers/railpunch-server</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>railpunch-server</string>
+    <string>-addr</string><string>127.0.0.1:4318</string>
+    <string>-state</string><string>~/Library/Application Support/Railpunch</string>
+    <string>-web</string><string>../Resources/web</string>
+    <string>-edition</string><string>release</string>
+  </array>
+  <key>AssociatedBundleIdentifiers</key><array><string>ch.railpun.app.mac</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Interactive</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- 임시: claude·codex를 찾을 기본 길. 첫 실행 안내에서 로그인 셸 PATH를 읽어 저장하는 일은 따로(M4 노트 ⑩a) -->
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <key>LANG</key><string>ko_KR.UTF-8</string>
+  </dict>
+</dict>
+</plist>

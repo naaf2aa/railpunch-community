@@ -1,0 +1,48 @@
+.ctxMeter, .usageLinks, .ctxDialog footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 5px 12px;
+}
+.ctxMeter, .usagePanel { font-size: 13px; font-variant-numeric: tabular-nums; }
+.ctxMeter { padding: 5px 14px; color: var(--ink-2); flex: none; border-bottom: 1px solid var(--steel-2); }
+.usagePanel [role=alert] { background: var(--warn-tint); color: var(--warn-ink); }
+.ctxDialog { width: min(92vw, 450px); color: var(--ink); background: var(--paper); padding: 20px; border: 1px solid var(--steel-2); border-radius: var(--radius); }
+.ctxDialog::backdrop { background: var(--scrim); }
+.ctxDialog h2 { font-size: 18px; margin: 0; }
+.ctxDialog p { font-size: 14px; line-height: 1.6; }
+.ctxDialog footer { margin-top: 14px; justify-content: flex-end; }
+.usageLinks, .usageRow, .usagePanel summary { padding: 10px 0; line-height: 1.55; }
+.usageLinks strong { min-width: 100px; }
+.usageLinks a { color: inherit; text-underline-offset: 3px; }
+.usagePanel summary { cursor: pointer; font-weight: 600; border-top: 1px solid var(--steel-2); }
+.usageRow { display: grid; gap: 2px; overflow-wrap: anywhere; }
+.usageRow span { color: var(--ink-2); }
+.usagePanel details { max-height: 45vh; overflow: auto; }
+.usageProjectTitle { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; }
+.usageProjects .usageRow + .usageRow { border-top: 1px solid var(--steel-2); }
+.ctxDialog footer button { max-width: 100%; white-space: normal; height: auto; }
+.ctxMeter:empty { display: none; }
+.ctxMeter { gap: 4px 8px; padding: 3px 10px; }
+.ctxMeter b { font-weight: 600; color: var(--ink-2); }
+.ctxDialog { max-height: 90dvh; overflow-y: auto; }
+.sessionLifeBox { border: 1px solid var(--steel-2); border-radius: var(--radius); min-width: 0; margin: 0; padding: 10px 12px; }
+.sessionLifeBox legend { font-weight: 600; font-size: 14px; padding-inline: 4px; }
+.sessionLife { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.sessionLife label { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; cursor: pointer; }
+.sessionLife input[type=checkbox] { width: 17px; height: 17px; margin: 0; }
+.sessionLife select { width: auto; min-width: 64px; min-height: 32px; font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--steel-3); border-radius: 6px; }
+.sessionLife p { flex: 1 0 100%; margin: 0; font-size: 13px; line-height: 1.55; color: var(--ink-2); overflow-wrap: anywhere; }
+.term-wrap:has(.ctxMeter:not(:empty)) .term { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.term-wrap .ctxMeter { padding: 4px 9px; border: 1px solid var(--steel-2); border-top: 0; border-radius: 0 0 var(--radius) var(--radius); background: var(--steel); gap: 4px 10px; }
+.ctxMeter .ctxLife { background: var(--paper); color: var(--ink); border: 1px solid var(--steel-3); }
+.ctxMeter .ctxLife:hover { background: var(--hover); }
+.ctxMeter .ctxLife b { color: var(--green-text); white-space: nowrap; }
+.ctxMeter > .btn--ghost { margin-left: auto; }
+.ctxUsage { display: inline-flex; align-items: center; gap: 5px; border-radius: 6px; padding: 4px 7px; background: var(--warn-tint); color: var(--warn-ink); font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+.ctxUsage svg { flex: none; }
+.ctxUsage button { display: grid; place-items: center; cursor: pointer; background: none; border: 0; padding: 4px; color: inherit; }
+@container work (max-width: 560px) {
+  .ctxUsage { order: 1; flex: 1 0 100%; }
+  .ctxUsage button { margin-left: auto; }
+  .term-wrap .ctxMeter { padding: 4px 5px; gap: 4px; }
+  .ctxMeter .btn { padding-inline: 6px; }
+}
+.usageWeek { margin: 0 0 6px; font-size: 14px; }

@@ -1,0 +1,115 @@
+{
+  "sessions": [
+    {
+      "agent": "claude",
+      "createdAt": "2026-12-11T09:00:00Z",
+      "exitCode": 0,
+      "exited": false,
+      "id": "R-01",
+      "meta": {
+        "agent": "claude",
+        "attachments": [
+          "a.png"
+        ],
+        "createdAt": 1765400000000,
+        "dispatch": {
+          "by": "auto",
+          "why": "까닭"
+        },
+        "dispatched": true,
+        "group": "g1",
+        "handoffFrom": "R-00",
+        "handoffReq": "요청",
+        "id": "R-01",
+        "parentId": "R-00",
+        "permission": "auto-edit",
+        "planId": "p1",
+        "planSide": "a",
+        "projectId": "railpunch",
+        "reopenOf": "R-00x",
+        "request": "원 요청",
+        "route": {
+          "kind": "new"
+        },
+        "text": "첫 요청 글",
+        "tierMark": {
+          "tier": "fast"
+        },
+        "why": "넘김 까닭"
+      },
+      "msgPending": 0,
+      "msgUnread": 0,
+      "msgWaiting": 0,
+      "pending": [
+        {
+          "id": "m1",
+          "from": "R-02",
+          "text": "보낼 메시지",
+          "at": "2026-12-11T09:00:00Z"
+        }
+      ],
+      "project": "railpunch",
+      "state": "working",
+      "stateAt": "2026-12-11T09:00:00Z",
+      "tags": [
+        "t"
+      ],
+      "typing": false
+    },
+    {
+      "agent": "shell",
+      "createdAt": "2026-12-11T08:59:00Z",
+      "exitCode": 0,
+      "exited": false,
+      "id": "R-02",
+      "msgPending": 0,
+      "msgUnread": 0,
+      "msgWaiting": 0,
+      "project": "railpunch",
+      "prompt": "zsh",
+      "stateAt": "2026-12-11T08:59:00Z",
+      "typing": false
+    },
+    {
+      "agent": "codex",
+      "createdAt": "2026-12-11T08:58:00Z",
+      "ended": true,
+      "exitCode": 0,
+      "exited": true,
+      "id": "R-03",
+      "lastOutput": "2026-12-11T09:00:00Z",
+      "meta": {
+        "agent": "codex",
+        "text": "끝난 일"
+      },
+      "msgPending": 0,
+      "msgUnread": 0,
+      "msgWaiting": 0,
+      "outBytes": 5,
+      "project": "railpunch",
+      "stateAt": "2026-12-11T08:58:00Z",
+      "typing": false
+    },
+    {
+      "agent": "claude",
+      "createdAt": "2026-12-11T08:57:00Z",
+      "ended": true,
+      "exitCode": 0,
+      "exited": false,
+      "id": "R-04",
+      "lastOutput": "2026-12-11T08:59:00Z",
+      "meta": {
+        "agent": "claude",
+        "text": "끝으로 정한 일"
+      },
+      "msgPending": 0,
+      "msgUnread": 0,
+      "msgWaiting": 0,
+      "outBytes": 3,
+      "project": "railpunch",
+      "stateAt": "2026-12-11T08:57:00Z",
+      "typing": false
+    }
+  ],
+  "v": "f20e83ca27238efa"
+}

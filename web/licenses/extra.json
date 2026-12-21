@@ -1,0 +1,9 @@
+{
+  "_": "licenses.html에 더하는 npm 밖 구성요소와, 패키지에 LICENSE 파일이 없는 npm 패키지의 원문. scripts/licenses.mjs가 읽는다. {{OFL}}은 SIL OFL 1.1 본문으로 바뀐다. Swift 패키지(Sparkle)는 mac/Package.swift에서 뽑는다(여기 두지 않음)",
+  "npmTexts": {
+    "qrcode-generator": "texts/qrcode-generator.txt",
+    "d2coding": "texts/d2coding.txt",
+    "pretendard": "node_modules/pretendard/dist/LICENSE.txt"
+  },
+  "groups": []
+}

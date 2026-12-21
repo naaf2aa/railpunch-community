@@ -1,0 +1,17 @@
+# 안내 서버(Workers)가 화면 파일에 붙이는 보안 머리글. 같은 출처 스크립트만 돈다(XSS가 생겨도 남의 스크립트를 못 싣는다).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+# 캐시(W25): 화면 첫 문서와 서비스 워커는 늘 새로 확인, 이름에 해시가 붙은 파일은 길게 둔다
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

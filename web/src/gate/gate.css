@@ -1,0 +1,127 @@
+/* ④ 본인 확인(휴대폰 웹) — 짝 번호 칸과 같은 Geist Mono 6자리 */
+.gate__scrim { align-items: end; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.gate { width: min(440px, 100%); background: var(--paper); border: 1px solid var(--steel-2); border-radius: var(--radius-xl, 16px); padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+.gate h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+.gate__sum { display: flex; gap: 10px; align-items: flex-start; }
+.gate__sum strong { font-size: 15px; color: var(--ink); }
+.gate__group { display: block; margin-bottom: 2px; } /* 그룹 열기: 「<그룹> · 원격지 N곳」 한 줄 + 그 아래 첫 원격지(DESIGN ⑧). inline이면 이름과 붙었다(점검 2) */
+.gate__open { margin: 0; font-size: 15px; line-height: 1.45; color: var(--ink); white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; } /* 원격 열기 요약: display 한 덩이(검토, 실기 B3) */
+.gate__open--wait { color: var(--ink-2); }
+.gate__display { margin: 4px 0 0; font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
+.gate__main { height: 44px; }
+.gate__alt { align-self: center; font-size: 14px; }
+.gate__pinWrap { display: flex; justify-content: center; }
+.gate__pin { width: 100%; max-width: 260px; height: 52px; text-align: center; font-size: 26px; letter-spacing: 0.5em; border: 1px solid var(--steel-2); border-radius: var(--radius); background: var(--paper); color: var(--ink); }
+.gate__pin:disabled { opacity: 0.45; }
+/* PIN 가리기(실기 C3 보안): type=password는 브라우저가 「비밀번호 저장」을 물어 CSS로 가린다(Safari·Chrome) */
+.gate__pin { -webkit-text-security: disc; }
+.gate__err { margin: 0; font-size: 13px; color: var(--ink); text-align: center; }
+.gate__note { margin: 0; font-size: 13px; color: var(--ink-2); }
+.gate__foot { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Mac 설정 「기기」 탭 「본인 확인」(DESIGN ui22): 기기 줄 + 등록 단추(늘 보임, 폭이 모자라면 셋째 줄 아래 왼쪽) + 패스키 줄 */
+.gset__row { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 12px; row-gap: 8px; padding: 12px 0; border-top: 1px solid var(--rule); }
+.gset__dev { flex: 1 1 260px; min-width: 0; display: flex; }
+.gset__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gset__main strong { font-size: 14px; color: var(--ink); }
+.gset__btns { flex: none; display: flex; align-items: center; gap: 6px; padding-left: 17px; } /* 내려간 줄에서 단추 글자를 이름과 맞춤(아이콘 18 + 틈 10 - ghost 단추 안쪽 10 + 테두리 1). 한 줄일 때는 이름 칸이 늘어 오른쪽 끝에 붙는다 */
+.gset__menu--none { visibility: hidden; }
+.gset__how { font-size: 13px; color: var(--ink); overflow-wrap: anywhere; }
+.gset__how svg { vertical-align: -1px; }
+.gset__how .btn { vertical-align: middle; margin-left: 2px; }
+.gset__none { color: var(--ink-2); }
+.gset__locked { color: var(--ink); } /* 잠김·복제 의심: ui22는 stamp-ink라 적었지만 12/12 「빨강은 글자에서 뺀다」가 앞선다(옮기기 전과 같은 ink) */
+.gset__pks { flex-basis: 100%; list-style: none; margin: 0; padding: 0 0 0 28px; display: flex; flex-direction: column; } /* 패스키 줄: 이름과 같은 들여쓰기, 줄 사이 선 없음 */
+.gset__pk { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.gset__pkIc { flex: none; color: var(--ink-2); }
+.gset__pkText { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gset__pkMade { font-size: 13px; color: var(--ink); }
+.gset__pkUse { font-size: 12.5px; color: var(--ink-2); }
+.gset__pkText .tk__tag { vertical-align: 1px; }
+.gset__pkText .gset__locked { font-size: 12.5px; }
+.gset__rp { font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
+.gset__pk .btn { flex: none; }
+/* 원격지 화면 「원격지」 탭 맨 아래 한 줄(ui22): 본인 확인은 설정 → 기기에서 */
+.gset__moved { margin: 16px 0 0; font-size: 12px; color: var(--ink-2); }
+.gset__moved .shelp__link { font-size: 12px; margin-left: 4px; }
+/* 휴대폰 설정 「기기」 탭 「이 기기의 본인 확인」 */
+.gself__line { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; color: var(--ink); }
+.gself__line svg { flex: none; color: var(--ink-2); }
+/* 중대 결정 카드(⑦) */
+/* 중대 결정 카드(DESIGN): 권한 요청 줄 집안을 세로로 넓힌 것 */
+.ask.decide { flex-direction: column; align-items: stretch; gap: 6px; padding: 10px 12px; border-radius: 8px; }
+.decide__head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.decide__icon { flex: none; color: var(--stamp); }
+.decide__sub { display: inline-flex; align-items: center; gap: 3px; }
+.decide__left { margin-left: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.decide__tool { margin: 0; font-size: 12px; color: var(--ink-2); overflow-wrap: anywhere; }
+.decide__cmd { margin: 0; padding: 8px; max-height: calc(8 * 1.5em + 16px); overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.5; background: var(--paper-2); border-radius: 4px; }
+.decide__inv { color: var(--stamp-ink); }
+.decide__go { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.decide__go .decide__note { margin: 0 auto 0 0; }
+.decide__note { margin: 0; font-size: 12px; color: var(--ink-2); }
+/* 허용할 길이 하나도 없을 때(decideNoPath가 붙음, 검토): 안내 줄은 ink + 앞 CircleAlert(12/12, 전 stamp-ink 글자) */
+.decide__note--nopath { color: var(--ink); }
+.decide__end { margin: 0; font-size: 12px; color: var(--ink-2); }
+
+/* 큰 카드(12/11, Mac 화면만): 세션 작업 칸(.work) 아래쪽에 겹친다. 높이는 칸의 75%까지(넘치면 카드 안에서 스크롤), 위로 터미널이 보인다.
+   접으면 머리 한 줄 + 요약·[거부]만 남아 터미널 대부분이 보인다. 새 토큰 없음: paper·danger-line·shadow-paper·steel·stamp-ink */
+.work:has(.decide--big) { position: relative; }
+.ask.decide--big {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 20;
+  max-height: min(75%, 640px); overflow: auto; overscroll-behavior: contain;
+  gap: 10px; padding: 14px 16px; border-width: 1px; border-left-width: 4px; box-shadow: var(--shadow-paper);
+}
+.ask.decide--big:focus { outline: none; }
+.ask.decide--big:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.decide--big .decide__title { font-size: 15px; }
+.decide--big .decide__left { font-size: 13px; }
+.decide__fold { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; }
+.decide__left ~ .decide__fold { margin-left: 8px; }
+.decide__facts { margin: 0; display: grid; border-top: 1px solid var(--steel-2); }
+.decide__facts > div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--steel-2); font-size: 14px; line-height: 1.5; min-width: 0; }
+.decide__facts dt { color: var(--ink-2); font-size: 12.5px; }
+.decide__facts dd { margin: 0; min-width: 0; color: var(--ink); }
+.decide__rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.decide__rules strong { font-weight: 600; }
+.decide__path { overflow-wrap: anywhere; }
+.decide__pathline { display: block; }
+.decide--big .decide__cmd { max-height: calc(14 * 1.5em + 16px); }
+.decide__sum { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.decide--big .decide__go .decide__sum { margin: 0 auto 0 0; }
+.decide__esc { margin: 0; font-size: 12px; color: var(--ink-2); text-align: right; }
+@container work (max-width: 560px) {
+  .decide__facts > div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 휴대폰 입력 확인 끄기 신청(⑧ 202): 프로젝트 설정 스위치 아래 */
+.pstyle__pgReq { margin-top: 4px; }
+
+/* 휴대폰: Mac에서 낸 신청(⑦) — 화면 위쪽에 떠 있는 카드 */
+.dreqs { position: fixed; left: 8px; right: 8px; top: calc(env(safe-area-inset-top, 0px) + 8px); z-index: 60; display: grid; gap: 6px; }
+.dreq { display: grid; gap: 6px; padding: 10px 12px; background: var(--paper); border: 1px solid var(--danger-line); border-radius: 8px; font-size: 13px; line-height: 1.5; word-break: keep-all; box-shadow: 0 2px 8px rgb(var(--shade-rgb) / 0.12); }
+.dreq__body { font-size: 14px; color: var(--ink); }
+.dreq__fp { display: grid; gap: 2px; }
+.dreq__fp > :first-child { font-size: 12px; color: var(--ink-2); }
+.dreq__fp .mono { font-size: 15px; color: var(--ink); }
+.dreq p { margin: 0; }
+.dreq__go { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+
+/* 중대 결정 확인 꺼짐(⑦ gateState dead): 목록 셋째 줄·대시보드 둘째 줄, 세션 띠 */
+.tk__dead { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink); }
+.tk__dead svg { color: var(--stamp); }
+/* 띠는 위아래 선만(DESIGN, 12/13 iPhone 실기 사용자 「옆에 줄이 없어야」): 옆 선·둥근 모서리 없음, iOS DecideOffBand·GateDeadBanner와 같은 꼴 */
+.gatedead { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 6px; padding: 8px 12px; border: 0; border-top: 1px solid var(--danger-line); border-bottom: 1px solid var(--danger-line); border-radius: 0; background: var(--paper-2); font-size: 13px; line-height: 1.5; color: var(--ink); word-break: keep-all; }
+.gatedead svg { flex: none; margin-top: 2px; color: var(--stamp); }
+/* 중대 결정 확인 꺼짐 띠(설정 칸·서버 상태 상자): 같은 모양, 위 여백만 */
+.gatedead--box { margin: 8px 0 0; }
+
+/* 목록·대시보드 결정 한 줄(DESIGN): ShieldAlert + 규칙 이름 · 명령 첫 줄 Mono(말줄임) */
+.dline { display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; font-size: 12px; color: var(--ink); }
+.dline__icon { flex: none; color: var(--stamp); }
+.dline__rules { flex: none; }
+.dline__cmd { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.decide__note--clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.gate__held { display: flex; align-items: center; gap: 4px; margin: 0 0 4px; font-size: 12px; color: var(--ink-2); }
+.gate__cmd { margin: 4px 0 0; padding: 6px 8px; max-height: calc(3 * 1.5em + 12px); overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.5; background: var(--paper-2); border-radius: 4px; }

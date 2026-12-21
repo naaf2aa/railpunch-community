@@ -1,0 +1,167 @@
+{
+ "note": "scripts/server-licenses.sh가 만든다. licenseFile은 $(go env GOMODCACHE) 기준",
+ "modules": [
+  {
+   "path": "github.com/Microsoft/go-winio",
+   "version": "v0.6.2",
+   "spdx": "MIT",
+   "licenseFile": "github.com/!microsoft/go-winio@v0.6.2/LICENSE"
+  },
+  {
+   "path": "github.com/SherClockHolmes/webpush-go",
+   "version": "v1.4.0",
+   "spdx": "MIT",
+   "licenseFile": "github.com/!sher!clock!holmes/webpush-go@v1.4.0/LICENSE"
+  },
+  {
+   "path": "github.com/coder/websocket",
+   "version": "v1.8.15",
+   "spdx": "ISC",
+   "licenseFile": "github.com/coder/websocket@v1.8.15/LICENSE.txt"
+  },
+  {
+   "path": "github.com/creack/pty",
+   "version": "v1.1.24",
+   "spdx": "MIT",
+   "licenseFile": "github.com/creack/pty@v1.1.24/LICENSE"
+  },
+  {
+   "path": "github.com/golang-jwt/jwt/v5",
+   "version": "v5.2.1",
+   "spdx": "MIT",
+   "licenseFile": "github.com/golang-jwt/jwt/v5@v5.2.1/LICENSE"
+  },
+  {
+   "path": "github.com/google/uuid",
+   "version": "v1.6.0",
+   "spdx": "BSD-3-Clause",
+   "licenseFile": "github.com/google/uuid@v1.6.0/LICENSE"
+  },
+  {
+   "path": "github.com/pion/datachannel",
+   "version": "v1.6.4",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/datachannel@v1.6.4/LICENSE"
+  },
+  {
+   "path": "github.com/pion/dtls/v3",
+   "version": "v3.1.16",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/dtls/v3@v3.1.16/LICENSE"
+  },
+  {
+   "path": "github.com/pion/ice/v4",
+   "version": "v4.4.9",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/ice/v4@v4.4.9/LICENSE"
+  },
+  {
+   "path": "github.com/pion/interceptor",
+   "version": "v0.1.51",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/interceptor@v0.1.51/LICENSE"
+  },
+  {
+   "path": "github.com/pion/logging",
+   "version": "v0.2.4",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/logging@v0.2.4/LICENSE"
+  },
+  {
+   "path": "github.com/pion/mdns/v2",
+   "version": "v2.2.2",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/mdns/v2@v2.2.2/LICENSE"
+  },
+  {
+   "path": "github.com/pion/randutil",
+   "version": "v0.1.0",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/randutil@v0.1.0/LICENSE"
+  },
+  {
+   "path": "github.com/pion/rtcp",
+   "version": "v1.2.20",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/rtcp@v1.2.20/LICENSE"
+  },
+  {
+   "path": "github.com/pion/rtp",
+   "version": "v1.10.6",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/rtp@v1.10.6/LICENSE"
+  },
+  {
+   "path": "github.com/pion/sctp",
+   "version": "v1.12.1",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/sctp@v1.12.1/LICENSE"
+  },
+  {
+   "path": "github.com/pion/sdp/v3",
+   "version": "v3.0.20",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/sdp/v3@v3.0.20/LICENSE"
+  },
+  {
+   "path": "github.com/pion/srtp/v3",
+   "version": "v3.1.3",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/srtp/v3@v3.1.3/LICENSE"
+  },
+  {
+   "path": "github.com/pion/stun/v4",
+   "version": "v4.0.1",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/stun/v4@v4.0.1/LICENSE"
+  },
+  {
+   "path": "github.com/pion/transport/v5",
+   "version": "v5.1.5",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/transport/v5@v5.1.5/LICENSE"
+  },
+  {
+   "path": "github.com/pion/turn/v5",
+   "version": "v5.1.3",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/turn/v5@v5.1.3/LICENSE"
+  },
+  {
+   "path": "github.com/pion/webrtc/v4",
+   "version": "v4.2.29",
+   "spdx": "MIT",
+   "licenseFile": "github.com/pion/webrtc/v4@v4.2.29/LICENSE"
+  },
+  {
+   "path": "github.com/wlynxg/anet",
+   "version": "v0.0.5",
+   "spdx": "BSD-3-Clause",
+   "licenseFile": "github.com/wlynxg/anet@v0.0.5/LICENSE"
+  },
+  {
+   "path": "golang.org/x/crypto",
+   "version": "v0.48.0",
+   "spdx": "BSD-3-Clause",
+   "licenseFile": "golang.org/x/crypto@v0.48.0/LICENSE"
+  },
+  {
+   "path": "golang.org/x/net",
+   "version": "v0.50.0",
+   "spdx": "BSD-3-Clause",
+   "licenseFile": "golang.org/x/net@v0.50.0/LICENSE"
+  },
+  {
+   "path": "golang.org/x/sys",
+   "version": "v0.41.0",
+   "spdx": "BSD-3-Clause",
+   "licenseFile": "golang.org/x/sys@v0.41.0/LICENSE"
+  },
+  {
+   "path": "golang.org/x/time",
+   "version": "v0.14.0",
+   "spdx": "BSD-3-Clause",
+   "licenseFile": "golang.org/x/time@v0.14.0/LICENSE"
+  }
+ ]
+}
