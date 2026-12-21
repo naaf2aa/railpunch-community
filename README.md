@@ -6,6 +6,10 @@
 
 Run Claude Code, Codex, and shell sessions on your Mac or Linux computer. Compare two plans, let one agent implement the one you choose, and ask the other to review the changes. From your phone’s browser, check progress, answer approval requests, and send the next prompt.
 
+![A phone shows a Claude Code edit request, the usage limit, and a handoff to Codex.](docs/media/checkout-handoff.gif)
+
+*Sample session. Approve a checkout fix from your phone, then review what to share with Codex when Claude Code reaches its usage limit.*
+
 [Features](#features) · [Install](#install-railpunch) · [Pair your phone](#pair-your-phone) · [Direct connections and relay](#direct-connections-and-relay) · [Build from source](#build-the-host-and-web-client)
 
 ## Features
